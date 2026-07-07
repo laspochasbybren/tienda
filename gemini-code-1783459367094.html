@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Las Pochas by Bren</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --fondo-neutro: #fbf9f6; /* Crema off-white */
+            --blanco: #ffffff;
+            --texto-oscuro: #1a1a1a;
+            --texto-secundario: #707070;
+            --rojo-corazon: #e61c24; /* Rojo de tu logo */
+            --borde-suave: #e8e5e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--fondo-neutro);
+            color: var(--texto-oscuro);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .top-bar {
+            background-color: var(--texto-oscuro);
+            color: var(--blanco);
+            text-align: center;
+            padding: 10px;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 500;
+        }
+
+        /* Header con Menú Integrado */
+        header {
+            background-color: rgba(253, 251, 247, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-bottom: 1px solid var(--borde-suave);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-container {
+            max-width: 180px;
+        }
+
+        .logo-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Estilos del Menú de Navegación */
+        nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--texto-oscuro);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--rojo-corazon);
+        }
+
+        /* Contenedor Principal */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Secciones */
+        section {
+            padding: 60px 0;
+            border-bottom: 1px solid var(--borde-suave);
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--texto-oscuro);
+            font-weight: 500;
+        }
+
+        /* Grillas de Productos */
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .product-item {
+            background: var(--blanco);
+            border: 1px solid var(--borde-suave);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .product-image-wrapper {
+            width: 100%;
+            height: 400px;
+            background-color: #f2efea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--texto-secundario);
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .product-details {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .product-name {
+            font-size: 0.95rem;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .product-price {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .btn-buy {
+            background-color: var(--texto-oscuro);
+            color: var(--blanco);
+            border: none;
+            padding: 12px;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .btn-buy:hover {
+            background-color: var(--rojo-corazon);
+        }
+
+        /* Sección Envíos */
+        .shipping-section {
+            background-color: var(--blanco);
+            border: 1px solid var(--borde-suave);
+            padding: 40px;
+            max-width: 600px;
+            margin: 40px auto;
+            text-align: center;
+            border-radius: 4px;
+        }
+
+        .shipping-section p {
+            font-size: 0.85rem;
+            color: var(--texto-secundario);
+            margin-bottom: 20px;
+        }
+
+        .shipping-input-group {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .shipping-input-group input {
+            padding: 12px;
+            border: 1px solid var(--borde-suave);
+            width: 50%;
+            font-size: 0.9rem;
+            outline: none;
+        }
+
+        .shipping-input-group button {
+            background-color: var(--texto-oscuro);
+            color: var(--blanco);
+            border: none;
+            padding: 12px 20px;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        #shipping-result {
+            margin-top: 15px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Sección Preguntas Frecuentes (FAQ) */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background-color: var(--blanco);
+            border: 1px solid var(--borde-suave);
+            margin-bottom: 15px;
+            padding: 20px;
+            border-radius: 4px;
+        }
+
+        .faq-item h4 {
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            color: var(--texto-oscuro);
+        }
+
+        .faq-item p {
+            font-size: 0.85rem;
+            color: var(--texto-secundario);
+            line-height: 1.5;
+        }
+
+        /* Sección Contacto */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--borde-suave);
+            background-color: var(--blanco);
+            font-size: 0.9rem;
+            outline: none;
+            border-radius: 2px;
+        }
+
+        .contact-form button {
+            background-color: var(--texto-oscuro);
+            color: var(--blanco);
+            border: none;
+            padding: 15px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .contact-form button:hover {
+            background-color: var(--rojo-corazon);
+        }
+
+        /* Carrito Flotante */
+        .cart-toggle {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: var(--rojo-corazon);
+            color: var(--blanco);
+            padding: 15px 25px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-decoration: none;
+            box-shadow: 0 4px 12 rgba(0,0,0,0.15);
+            z-index: 1000;
+        }
+
+        footer {
+            border-top: 1px solid var(--borde-suave);
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            color: var(--texto-secundario);
+            text-transform: uppercase;
+            background-color: var(--blanco);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">Envíos a todo el país • @laspochasbybren</div>
+
+    <header>
+        <div class="header-container">
+            <div class="logo-container">
+                <!-- Imagen de tu logo original cuando lo subas -->
+                <img src="tu-logo-perchero.png" alt="Las Pochas by Bren">
+            </div>
+            <nav>
+                <a href="#destacados">Destacados</a>
+                <a href="#instagram-looks">Instagram Shop</a>
+                <a href="#envios">Envíos</a>
+                <a href="#faq">Preguntas</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="main-container">
+        
+        <!-- Sección Destacados -->
+        <section id="destacados">
+            <h2 class="section-title">Novedades de la semana</h2>
+            <div class="shop-grid">
+                <div class="product-item">
+                    <div class="product-image-wrapper">[ Nueva Colección 01 ]</div>
+                    <div class="product-details">
+                        <h3 class="product-name">Camisa Romántica</h3>
+                        <div class="product-price">$26.000</div>
+                        <button class="btn-buy" onclick="agregarItem('Camisa Romántica', 26000)">Agregar</button>
+                    </div>
+                </div>
+                <div class="product-item">
+                    <div class="product-image-wrapper">[ Nueva Colección 02 ]</div>
+                    <div class="product-details">
+                        <h3 class="product-name">Saco Soft Merino</h3>
+                        <div class="product-price">$38.500</div>
+                        <button class="btn-buy" onclick="agregarItem('Saco Soft Merino', 38500)">Agregar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Instagram Looks -->
+        <section id="instagram-looks">
+            <h2 class="section-title">Shop Instagram Looks</h2>
+            <div class="shop-grid">
+                <div class="product-item">
+                    <div class="product-image-wrapper">[ Foto de Feed 01 ]</div>
+                    <div class="product-details">
+                        <h3 class="product-name">Item Seleccionado 01</h3>
+                        <div class="product-price">$24.500</div>
+                        <button class="btn-buy" onclick="agregarItem('Item Seleccionado 01', 24500)">Agregar</button>
+                    </div>
+                </div>
+                <div class="product-item">
+                    <div class="product-image-wrapper">[ Foto de Feed 02 ]</div>
+                    <div class="product-details">
+                        <h3 class="product-name">Item Seleccionado 02</h3>
+                        <div class="product-price">$18.900</div>
+                        <button class="btn-buy" onclick="agregarItem('Item Seleccionado 02', 18900)">Agregar</button>
+                    </div>
+                </div>
+                <div class="product-item">
+                    <div class="product-image-wrapper">[ Foto de Feed 03 ]</div>
+                    <div class="product-details">
+                        <h3 class="product-name">Item Seleccionado 03</h3>
+                        <div class="product-price">$29.000</div>
+                        <button class="btn-buy" onclick="agregarItem('Item Seleccionado 03', 29000)">Agregar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Envíos -->
+        <section id="envios">
+            <h2 class="section-title">Envíos Nacionales</h2>
+            <div class="shipping-section">
+                <p>Verificá la cobertura de envíos para tu provincia ingresando tu código postal a continuación:</p>
+                <div class="shipping-input-group">
+                    <input type="text" id="cp-field" placeholder="Tu Cód. Postal">
+                    <button onclick="checkShipping()">Verificar</button>
+                </div>
+                <div id="shipping-result"></div>
+            </div>
+        </section>
+
+        <!-- Sección Preguntas Frecuentes -->
+        <section id="faq">
+            <h2 class="section-title">Preguntas Frecuentes</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <h4>¿Cómo realizan los envíos fuera de mi localidad?</h4>
+                    <p>Enviamos de manera segura a todas las provincias del país a través de correo nacional directo a tu domicilio o a la sucursal más cercana.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>¿Cómo selecciono mi talle si compro desde la web?</h4>
+                    <p>Al finalizar tu pedido en el botón de abajo, se abrirá nuestro chat. Ahí te asesoramos de forma personalizada con las medidas exactas de cada prenda antes de despachar.</p>
+                </div>
+                <div class="faq-item">
+                    <h4>¿Cuáles son los métodos de pago?</h4>
+                    <p>Aceptamos transferencia bancaria, Mercado Pago y tarjetas de crédito/débito.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Contacto -->
+        <section id="contacto">
+            <h2 class="section-title">Contacto</h2>
+            <form class="contact-form" onsubmit="alert('¡Mensaje enviado! Te responderemos muy pronto.'); return false;">
+                <input type="text" placeholder="Nombre completo" required>
+                <input type="email" placeholder="Correo electrónico" required>
+                <textarea rows="5" placeholder="Escribí tu consulta acá..." required></textarea>
+                <button type="submit">Enviar Mensaje</button>
+            </form>
+        </section>
+
+    </div>
+
+    <!-- Carrito Flotante -->
+    <a href="#" class="cart-toggle" onclick="checkoutWhatsApp(event)">
+        Pedido (<span id="items-count">0</span>)
+    </a>
+
+    <footer>
+        <p>© 2026 Las Pochas by Bren • Diseñado para conectar con vos</p>
+    </footer>
+
+    <script>
+        let orden = [];
+        let totalOrden = 0;
+
+        function agregarItem(nombre, precio) {
+            orden.push({nombre, precio});
+            totalOrden += precio;
+            document.getElementById('items-count').innerText = orden.length;
+        }
+
+        function checkShipping() {
+            const cp = document.getElementById('cp-field').value;
+            if(!cp.trim()) return alert("Por favor ingresá un código postal");
+            
+            const resultBox = document.getElementById('shipping-result');
+            resultBox.style.color = "#2e7d32";
+            resultBox.innerText = "✓ Hacemos envíos a tu localidad. El costo exacto se calculará al coordinar tu pedido.";
+        }
+
+        function checkoutWhatsApp(e) {
+            e.preventDefault();
+            if(orden.length === 0) return alert("Tu orden está vacía.");
+
+            const nroTelefono = "5491123456789"; // Tu número de WhatsApp real
+            let mensaje = "¡Hola Bren! Armé mi pedido desde la web:\n\n";
+            
+            orden.forEach((item, i) => {
+                mensaje += `• ${item.nombre} ($${item.precio})\n`;
+            });
+            
+            mensaje += `\n*Total:* $${totalOrden}\n\n¿Me podrías asesorar con los talles y la dirección de envío? ✨`;
+            
+            window.open(`https://wa.me/${nroTelefono}?text=${encodeURIComponent(mensaje)}`, '_blank');
+        }
+    </script>
+</body>
+</html>
